@@ -1,0 +1,51 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+
+model Turf {
+id String @id @default(cuid())
+name String
+description String?
+location String
+pricePerHour Float
+images String[] @default([])
+slots Slot[]
+reviews Review[]
+createdAt DateTime @default(now())
+}
+
+
+model Slot {
+id String @id @default(cuid())
+turf Turf @relation(fields: [turfId], references: [id])
+turfId String
+start DateTime
+end DateTime
+isBooked Boolean @default(false)
+}
+
+
+model Booking {
+id String @id @default(cuid())
+user User @relation(fields: [userId], references: [id])
+userId String
+turf Turf @relation(fields: [turfId], references: [id])
+turfId String
+slotId String
+status BookingStatus @default(PENDING)
+amount Float
+createdAt DateTime @default(now())
+}
+
+
+model Review {
+id String @id @default(cuid())
+user User @relation(fields: [userId], references: [id])
+userId String
+turf Turf @relation(fields: [turfId], references: [id])
+turfId String
+rating Int
+comment String?
+createdAt DateTime @default(now())
+}
